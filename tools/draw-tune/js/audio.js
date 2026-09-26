@@ -214,8 +214,11 @@
    * everything is already running.
    */
   AudioEngine.prototype.resume = function () {
-    if (!this.ready) return;
+    if (!global.Tone) return;
 
+    // Deliberately not gated on this.ready: a context that started suspended,
+    // because the gesture that called init() was one the browser would not
+    // accept, is exactly the case a later tap has to rescue.
     if (this._keepAlive && this._keepAlive.paused) {
       var k = this._keepAlive.play();
       if (k && k.catch) k.catch(function () {});
@@ -309,21 +312,47 @@
     if (this.ready) this.reverb.wet.rampTo(v, 0.05);
   };
 
-  /* ---- delay ---- */
+  /* ---- delay ----
+
+     The amount slider is a macro, not just a wet mix: "more delay" means more
+     repeats, so it winds the feedback up along with the wet level. Each
+     algorithm keeps its own character by having its own feedback range -
+     slapback is a single hard echo by definition and stays short even at the
+     top, while tape runs the longest tail. The top of the range is 0.84 rather
+     than something nearer 1 because feedback that high never decays: the tail
+     outlasts the drawing that made it. */
+
+  var DELAY_FEEDBACK = {
+    digital:  [0.12, 0.80],
+    pingpong: [0.12, 0.82],
+    tape:     [0.18, 0.84],
+    slapback: [0.05, 0.55]
+  };
+
+  AudioEngine.prototype._delayFeedback = function (type) {
+    var range = DELAY_FEEDBACK[type || this.dlyType] || DELAY_FEEDBACK.digital;
+    return range[0] + (range[1] - range[0]) * this.dlyAmount;
+  };
+
+  /** A little dry signal survives at the top, so the notes keep their attack. */
+  AudioEngine.prototype._delayWet = function () {
+    return this.dlyAmount * 0.9;
+  };
 
   AudioEngine.prototype._buildDelay = function (type) {
     var beat = 60 / this.bpm;
+    var fb = this._delayFeedback(type);
     var node;
 
     if (this.lfo) { this.lfo.dispose(); this.lfo = null; }
 
     switch (type) {
       case 'pingpong':
-        node = new Tone.PingPongDelay({ delayTime: beat / 2, feedback: 0.34, maxDelay: 4 });
+        node = new Tone.PingPongDelay({ delayTime: beat / 2, feedback: fb, maxDelay: 4 });
         break;
       case 'tape':
         // Warm, wobbling repeats: an LFO nudges the delay time by a few ms.
-        node = new Tone.FeedbackDelay({ delayTime: beat * 0.75, feedback: 0.46, maxDelay: 4 });
+        node = new Tone.FeedbackDelay({ delayTime: beat * 0.75, feedback: fb, maxDelay: 4 });
         try {
           this.lfo = new Tone.LFO({ frequency: 0.4, min: -0.004, max: 0.004 }).start();
           this.lfo.connect(node.delayTime);
@@ -334,14 +363,14 @@
         }
         break;
       case 'slapback':
-        node = new Tone.FeedbackDelay({ delayTime: 0.095, feedback: 0.16, maxDelay: 4 });
+        node = new Tone.FeedbackDelay({ delayTime: 0.095, feedback: fb, maxDelay: 4 });
         break;
       case 'digital':
       default:
-        node = new Tone.FeedbackDelay({ delayTime: beat / 2, feedback: 0.34, maxDelay: 4 });
+        node = new Tone.FeedbackDelay({ delayTime: beat / 2, feedback: fb, maxDelay: 4 });
         break;
     }
-    node.wet.value = this.dlyAmount;
+    node.wet.value = this._delayWet();
     this.delay = node;
   };
 
@@ -357,7 +386,11 @@
 
   AudioEngine.prototype.setDelayAmount = function (v) {
     this.dlyAmount = v;
-    if (this.ready) this.delay.wet.rampTo(v, 0.05);
+    if (!this.ready) return;
+    this.delay.wet.rampTo(this._delayWet(), 0.05);
+    // Slower than the wet ramp: feedback jumping in 50ms audibly steps the
+    // tail, while a quarter second reads as the repeats swelling.
+    this.delay.feedback.rampTo(this._delayFeedback(), 0.25);
   };
 
   /** Keeps tempo-synced delay times in step with the transport tempo. */

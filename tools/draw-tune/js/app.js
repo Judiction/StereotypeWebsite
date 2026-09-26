@@ -54,6 +54,170 @@
   $('aboutX').addEventListener('click', hideAbout);
   $('errOk').addEventListener('click', function () { $('errVeil').hidden = true; });
 
+  /* ---------------- Welcome window and guided tour ----------------
+
+     Two jobs, and the second one is why it cannot be walked past.
+
+     Telling a first-timer what the tool is, obviously. But on iOS the gesture
+     that unlocks audio has to be a completed tap on a control: a pointerdown
+     on the canvas that calls preventDefault - which drawing must, or the page
+     scrolls under the finger - does not count. So whoever's first touch was a
+     drawn line got silence for the rest of the session, while whoever happened
+     to tap a button first got sound. The welcome window puts a real button in
+     front of the canvas, and its click is what starts the audio engine. */
+
+  var TOUR_STEPS = [
+    {
+      id: 'canvasFrame',
+      place: 'over',
+      text: 'Draw here. Higher on the canvas is a higher note, and a sloping ' +
+            'line plays a run of them.'
+    },
+    {
+      id: 'btnPlay',
+      place: 'below',
+      text: 'Press Play. A tempo line sweeps left to right, and every line it ' +
+            'crosses sings.'
+    },
+    {
+      id: 'toolGrid',
+      place: 'right',
+      text: 'Three voices - sine, square and triangle - plus an eraser. The ' +
+            'swatches below recolour a voice.'
+    }
+  ];
+
+  var tourStep = -1;
+
+  function introOpen() { return !$('introVeil').hidden; }
+  function tourRunning() { return tourStep >= 0; }
+
+  function clearHighlight() {
+    var prev = document.querySelector('.tour-highlight');
+    if (prev) prev.classList.remove('tour-highlight');
+  }
+
+  /**
+   * Puts the bubble beside `rect` on the first side it actually fits, falling
+   * back to sitting over the target - which is what the canvas step wants
+   * anyway, it being far too big to point at from outside.
+   */
+  function placeBubble(rect, preferred) {
+    var bubble = $('tourBubble');
+    var tail = $('tourTail');
+    var vw = document.documentElement.clientWidth;
+    var vh = document.documentElement.clientHeight;
+    var EDGE = 8;
+    var GAP = 10;
+
+    var bw = bubble.offsetWidth;
+    var bh = bubble.offsetHeight;
+
+    var order = [preferred, 'below', 'above', 'right', 'left'];
+    var side = 'over';
+    for (var i = 0; i < order.length; i++) {
+      var s = order[i];
+      if (s === 'over') break;
+      if (s === 'below' && rect.bottom + GAP + bh <= vh - EDGE) { side = s; break; }
+      if (s === 'above' && rect.top - GAP - bh >= EDGE) { side = s; break; }
+      if (s === 'right' && rect.right + GAP + bw <= vw - EDGE) { side = s; break; }
+      if (s === 'left' && rect.left - GAP - bw >= EDGE) { side = s; break; }
+    }
+
+    var left, top;
+    if (side === 'below' || side === 'above') {
+      left = rect.left + (rect.width - bw) / 2;
+      top = side === 'below' ? rect.bottom + GAP : rect.top - GAP - bh;
+    } else if (side === 'right' || side === 'left') {
+      left = side === 'right' ? rect.right + GAP : rect.left - GAP - bw;
+      top = rect.top + (rect.height - bh) / 2;
+    } else {
+      // Low in the target rather than dead centre, so there is still room to
+      // draw above it while the step is up.
+      left = rect.left + (rect.width - bw) / 2;
+      top = rect.top + Math.max(0, Math.min(rect.height * 0.58, rect.height - bh - GAP));
+    }
+
+    left = Math.max(EDGE, Math.min(left, vw - bw - EDGE));
+    top = Math.max(EDGE, Math.min(top, vh - bh - EDGE));
+
+    bubble.style.left = Math.round(left) + 'px';
+    bubble.style.top = Math.round(top) + 'px';
+    bubble.setAttribute('data-side', side);
+
+    if (side === 'over') { tail.hidden = true; return; }
+
+    // The tail points back at the middle of the target, wherever clamping the
+    // bubble to the screen edge happened to leave it.
+    tail.hidden = false;
+    if (side === 'below' || side === 'above') {
+      var cx = rect.left + rect.width / 2 - left;
+      tail.style.left = Math.round(Math.max(14, Math.min(cx, bw - 14))) + 'px';
+      tail.style.top = '';
+    } else {
+      var cy = rect.top + rect.height / 2 - top;
+      tail.style.top = Math.round(Math.max(14, Math.min(cy, bh - 14))) + 'px';
+      tail.style.left = '';
+    }
+  }
+
+  function showStep(i) {
+    var step = TOUR_STEPS[i];
+    var target = step && $(step.id);
+    if (!target) { endTour(); return; }
+
+    clearHighlight();
+    target.classList.add('tour-highlight');
+
+    $('tourCount').textContent = (i + 1) + ' / ' + TOUR_STEPS.length;
+    $('tourText').textContent = step.text;
+    $('tourNext').textContent = (i === TOUR_STEPS.length - 1) ? 'Got it!' : 'Next';
+    $('tourSkip').hidden = (i === TOUR_STEPS.length - 1);
+    $('tourBubble').hidden = false;      // must be laid out before it can be measured
+
+    placeBubble(target.getBoundingClientRect(), step.place);
+  }
+
+  function startTour() {
+    tourStep = 0;
+    showStep(tourStep);
+  }
+
+  /** Rotating the phone or the URL bar sliding away moves everything we point at. */
+  function repositionTour() {
+    if (tourRunning()) showStep(tourStep);
+  }
+
+  function endTour() {
+    tourStep = -1;
+    $('tourBubble').hidden = true;
+    clearHighlight();
+    if (tipPending) { tipPending = false; showAudioTip(); }
+  }
+
+  function closeIntro() {
+    ensureAudio();                       // the click that unlocks iOS audio
+    $('introVeil').hidden = true;
+  }
+
+  $('introGo').addEventListener('click', function () {
+    closeIntro();
+    startTour();
+  });
+
+  // Opens in a new tab; this tab keeps the welcome window, and the click still
+  // counts as the gesture that starts audio here.
+  $('introWho').addEventListener('click', ensureAudio);
+
+  $('introX').addEventListener('click', closeIntro);
+
+  $('tourNext').addEventListener('click', function () {
+    if (tourStep + 1 >= TOUR_STEPS.length) endTour();
+    else showStep(++tourStep);
+  });
+
+  $('tourSkip').addEventListener('click', endTour);
+
   /* ---------------- Phone-only audio tip ----------------
 
      The engine claims an iOS playback session (see js/audio.js), but that
@@ -74,6 +238,7 @@
   }
 
   var tipShown = false;
+  var tipPending = false;
   var tipTimer = 0;
 
   function hideAudioTip() {
@@ -85,6 +250,9 @@
     if (tipShown) return;
     var msg = audioTipText();
     if (!msg) return;                  // desktop: never shown
+    // Audio now starts from the welcome window, so without this the tip would
+    // land underneath the tour. It waits its turn instead.
+    if (introOpen() || tourRunning()) { tipPending = true; return; }
     tipShown = true;
     $('audioTipText').textContent = msg;
     $('audioTip').hidden = false;
@@ -272,6 +440,7 @@
 
   canvas.addEventListener('pointerdown', function (e) {
     if (e.button !== 0) return;
+    if (introOpen()) return;                // no drawing before the welcome tap
     if (state.pointerId !== null) return;   // one finger draws; ignore the rest
     e.preventDefault();
     canvas.setPointerCapture(e.pointerId);
@@ -307,6 +476,10 @@
 
   function endPointer(e) {
     if (e.pointerId !== state.pointerId) return;
+    // A finished tap is a gesture WebKit accepts even when it refused the
+    // pointerdown, so this is the safety net for anyone who reaches the canvas
+    // without having pressed a button first.
+    ensureAudio();
     if (state.drawing) {
       var stroke = sketch.endStroke();
       if (stroke && !autoStarted) {
@@ -395,10 +568,10 @@
     // Tone.start() has to happen inside a user gesture, so every interaction
     // that could make sound calls this; it is cheap once running.
     if (!window.Tone) return;
-    // Already running: this gesture is also the chance to recover a context
-    // iOS interrupted while we were in the background.
-    if (engine.ready) { engine.resume(); return; }
-    if (engine._starting) return;
+    // Already running, or still starting from a gesture the browser did not
+    // accept: either way this gesture is the chance to resume a context that
+    // is suspended or that iOS interrupted while we were in the background.
+    if (engine.ready || engine._starting) { engine.resume(); return; }
 
     engine.init().then(function () {
       syncEngineFromControls();
@@ -500,6 +673,12 @@
   /* ---------------- Keyboard ---------------- */
 
   document.addEventListener('keydown', function (e) {
+    // Nothing behind the welcome window is reachable, including Space for play.
+    if (introOpen()) {
+      if (e.key === 'Escape') closeIntro();
+      return;
+    }
+
     var tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'select' || tag === 'textarea') {
       if (e.key === 'Escape') e.target.blur();
@@ -523,7 +702,7 @@
     } else if ((e.ctrlKey || e.metaKey) && e.key === 'Delete') {
       e.preventDefault(); doClear();
     } else if (e.key === 'Escape') {
-      closeMenus(); hideAbout(); closeColorPop();
+      closeMenus(); hideAbout(); closeColorPop(); endTour();
     }
   });
 
@@ -605,15 +784,18 @@
     if (window.ResizeObserver) {
       new ResizeObserver(function () { sketch.resize(); }).observe($('canvasFrame'));
     }
-    window.addEventListener('resize', function () { sketch.resize(); });
+    window.addEventListener('resize', function () { sketch.resize(); repositionTour(); });
 
     // Phones report the new size a beat after the rotation animation, and the
     // visual viewport moves on its own as the URL bar shows and hides.
     window.addEventListener('orientationchange', function () {
-      setTimeout(function () { sketch.resize(); }, 250);
+      setTimeout(function () { sketch.resize(); repositionTour(); }, 250);
     });
     if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', function () { sketch.resize(); });
+      window.visualViewport.addEventListener('resize', function () {
+        sketch.resize();
+        repositionTour();
+      });
     }
 
     // Leaving the tab or switching apps must not leave a note droning.
@@ -646,6 +828,10 @@
     if (!window.Tone) {
       notify('Tone.js could not be loaded from the CDN. Check your internet ' +
              'connection and reload - drawing works, but there will be no sound.');
+    } else {
+      // Every load, not just the first: it is the tap that unlocks audio as
+      // much as it is an introduction, and a returning visitor needs it too.
+      $('introVeil').hidden = false;
     }
 
     requestAnimationFrame(tick);

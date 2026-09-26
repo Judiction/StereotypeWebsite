@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>BE A STEREOTYPE - Paint Tune</title>
+<title>BE A STEREOTYPE - Draw Tune</title>
 <link rel="icon" type="image/x-icon" href="/StereotypeIcon.ico">
 <link rel="stylesheet" href="css/style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
@@ -24,7 +24,7 @@
         <path d="M1 11 Q4 3 7 11 T13 11" stroke="#c00000" fill="none" stroke-width="1.6"/>
       </svg>
     </div>
-    <div class="titlebar-text">BE A STEREOTYPE - Paint Tune</div>
+    <div class="titlebar-text">BE A STEREOTYPE - Draw Tune</div>
     <div class="titlebar-buttons">
       <button class="tb-btn" title="Minimize" aria-label="Minimize"><span>_</span></button>
       <button class="tb-btn" title="Maximize" aria-label="Maximize"><span>&#9633;</span></button>
@@ -56,7 +56,7 @@
     </div>
     <div class="menu" data-menu="help"><span class="menu-label"><u>H</u>elp</span>
       <div class="menu-pop">
-        <button data-action="about">About Paint Tune</button>
+        <button data-action="about">About Draw Tune</button>
       </div>
     </div>
   </div>
@@ -227,6 +227,40 @@
 
 </div>
 
+<!-- Welcome window. Shown on every load by js/app.js, and deliberately in the
+     way: its buttons are the completed tap that unlocks audio on iOS, which a
+     pointerdown on the canvas is not. Nothing can be drawn while it is up. -->
+<div class="modal-veil" id="introVeil" hidden>
+  <div class="window dialog">
+    <div class="titlebar">
+      <div class="titlebar-text">Welcome to Draw Tune</div>
+      <div class="titlebar-buttons"><button class="tb-btn" id="introX" aria-label="Close"><span>&#10005;</span></button></div>
+    </div>
+    <div class="dialog-body">
+      <p><b>Draw Tune</b></p>
+      <p>Draw lines on the canvas and hear them play: a tempo line sweeps across,
+      and every line it crosses sings.</p>
+      <p class="dim">A simple vibe-coded project by BE A STEREOTYPE.</p>
+      <div class="dialog-buttons intro-buttons">
+        <button class="btn btn-wide" id="introGo">Let's Go!</button>
+        <a class="btn" id="introWho" href="https://beastereotype.com/" target="_blank" rel="noopener noreferrer">Website</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Guided tour bubble. One element, moved and refilled per step by js/app.js;
+     data-side picks which edge the tail sticks out of. -->
+<div class="tour-bubble" id="tourBubble" hidden>
+  <div class="tour-tail" id="tourTail"></div>
+  <div class="tour-count" id="tourCount"></div>
+  <p id="tourText"></p>
+  <div class="tour-buttons">
+    <button class="btn" id="tourSkip">Skip</button>
+    <button class="btn btn-wide" id="tourNext">Next</button>
+  </div>
+</div>
+
 <!-- Audio tip. Filled in and shown by js/app.js the first time audio starts,
      and only on iOS / Android - on desktop it stays hidden and empty. -->
 <div class="audio-tip" id="audioTip" hidden>
@@ -249,11 +283,11 @@
 <div class="modal-veil" id="aboutVeil" hidden>
   <div class="window dialog">
     <div class="titlebar">
-      <div class="titlebar-text">About Paint Tune</div>
+      <div class="titlebar-text">About Draw Tune</div>
       <div class="titlebar-buttons"><button class="tb-btn" id="aboutX"><span>&#10005;</span></button></div>
     </div>
     <div class="dialog-body">
-      <p><b>Paint Tune</b></p>
+      <p><b>Draw Tune</b></p>
       <p>Draw lines on the canvas. A tempo line sweeps left to right; wherever it
       crosses a line, that line sings. Height is pitch, colour is waveform.</p>
       <p>Vibe-coded by BE A STEREOTYPE. If you like this, consider following on
@@ -271,7 +305,7 @@
 <!-- Error / notice dialog -->
 <div class="modal-veil" id="errVeil" hidden>
   <div class="window dialog">
-    <div class="titlebar"><div class="titlebar-text">Paint Tune</div></div>
+    <div class="titlebar"><div class="titlebar-text">Draw Tune</div></div>
     <div class="dialog-body">
       <p id="errText"></p>
       <div class="dialog-buttons"><button class="btn btn-wide" id="errOk">OK</button></div>

@@ -547,6 +547,72 @@ input[type=range]::-moz-range-thumb{
 }
 .status-cell.grow{ flex: 1 1 auto; min-width: 0; }
 
+/* ---------- Welcome window + guided tour ---------- */
+
+/* The welcome window's two buttons stack: "Who is BE A STEREOTYPE?" is far too
+   wide to sit beside anything in a 330px dialog. */
+.dialog-buttons.intro-buttons{
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+/* Same tooltip look as the audio tip, with a tail pointing at whatever the
+   step is about. Above the tip (90) and the veil (100), since the tour only
+   runs once the welcome window has closed. */
+.tour-bubble{
+  position: fixed;
+  z-index: 110;
+  width: 300px;
+  max-width: calc(100vw - 16px);
+  padding: 9px 10px;
+  background: #ffffe1;
+  border: 1px solid #000;
+  box-shadow: 2px 2px 0 rgba(0,0,0,.35);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.tour-bubble[hidden]{ display: none; }
+.tour-bubble p{ margin: 0 0 9px; }
+.tour-count{
+  font-size: 10px;
+  letter-spacing: .04em;
+  color: #404040;
+  margin-bottom: 3px;
+}
+.tour-buttons{ display: flex; justify-content: flex-end; gap: 6px; }
+
+/* A square rotated 45 degrees with the two borders facing into the bubble
+   dropped: what is left is the two outer edges of a tail, and the square's own
+   background hides the bubble border running behind it. */
+.tour-tail{
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #ffffe1;
+  border: 1px solid #000;
+  transform: rotate(45deg);
+}
+.tour-tail[hidden]{ display: none; }
+.tour-bubble[data-side="below"] .tour-tail{
+  top: -7px; margin-left: -6px; border-right: 0; border-bottom: 0;
+}
+.tour-bubble[data-side="above"] .tour-tail{
+  bottom: -7px; margin-left: -6px; border-left: 0; border-top: 0;
+}
+.tour-bubble[data-side="right"] .tour-tail{
+  left: -7px; margin-top: -6px; border-top: 0; border-right: 0;
+}
+.tour-bubble[data-side="left"] .tour-tail{
+  right: -7px; margin-top: -6px; border-left: 0; border-bottom: 0;
+}
+
+/* Whatever the current step is talking about. */
+.tour-highlight{
+  outline: 2px dotted #000;
+  outline-offset: 2px;
+}
+
 /* ---------- Phone audio tip ----------
    Classic Windows tooltip colours. Floats above the status bar rather than
    sitting in the window's flex column, so showing it does not resize the

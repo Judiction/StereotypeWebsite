@@ -1,4 +1,4 @@
-# Paint Tune
+# Draw Tune
 
 A browser drawing tool that turns the lines you draw into music, wearing a
 Windows 95 / MS Paint face.
@@ -17,6 +17,13 @@ says so.
 
 Browsers block audio until you interact with the page, so the first click or
 Play press is what starts the audio engine.
+
+A welcome window opens on every load, with **Let's Go!** (a three-step bubble
+tour: canvas, Play, toolbox) and **Website** (opens beastereotype.com in a new
+tab). Nothing can be drawn until it is dismissed, and that is on purpose —
+see *The iPhone silent switch and the first tap* below. The tour itself does not
+block the canvas: bubbles float over a live app, so a step can be tried as it is
+read.
 
 The transport starts stopped and nothing sounds while it is, so the **first
 finished stroke starts the sweep** on its own. Only the first one: after that,
@@ -71,6 +78,15 @@ each with a dropdown of algorithms:
 Digital, Ping-Pong and Tape lock their delay time to the tempo, so they stay in
 step when you change the BPM.
 
+The delay fader is a macro rather than a plain wet mix: it winds the feedback up
+along with the wet level, because "more delay" means more repeats. Each
+algorithm keeps its own character through its own feedback range — at the top of
+the fader Tape runs to 0.84 and Digital to 0.80, a tail of dozens of repeats,
+while Slapback stops at 0.55 since a single hard echo is the whole point of it.
+The wet level tops out at 0.9, so the notes keep their attack instead of
+dissolving into the echoes. Those ranges live in `DELAY_FEEDBACK` in
+`js/audio.js`.
+
 It opens on Hall reverb at 80 and Tape delay at 40, with all three voices and
 the master fader at 80. The control positions in `index.html` are the single
 source of truth for those defaults — the engine reads them at startup, so
@@ -101,6 +117,17 @@ Both side rails scroll on their own if a screen is too short to show everything.
 
 Rotating the device, or the URL bar sliding away, re-fits the canvas without
 losing the drawing — strokes are stored in normalised coordinates.
+
+**The first tap has to be a button.** On iOS the gesture that unlocks audio has
+to be a completed tap on a control. A `pointerdown` on the canvas that calls
+`preventDefault` — which drawing must, or the page scrolls out from under the
+finger — does not qualify, so whoever's first touch was a drawn line got silence
+for the rest of the session, while whoever happened to tap a button first got
+sound. That is what the welcome window is really for: its buttons are the
+gesture, and the canvas is inert until one of them is pressed. Two further nets
+sit behind it — `ensureAudio()` also runs on `pointerup`, a completed tap that
+WebKit does accept, and it resumes a context that started suspended rather than
+giving up because `init()` was already called.
 
 **The iPhone silent switch.** On iOS every browser is WebKit, and Web Audio
 lands in the *ambient* audio session — the one the ring/silent switch mutes.
