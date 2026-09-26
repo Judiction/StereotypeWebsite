@@ -7,6 +7,8 @@ export const dictionary = {
     "about": { "en": "About", "pt": "Sobre", "fr": "À Propos" },
     "tools": { "en": "Tools", "pt": "Ferramentas", "fr": "Outils" },
     "open-tool": { "en": "Open Tool", "pt": "Abrir Ferramenta", "fr": "Ouvrir l'outil" },
+    "invite-friends": { "en": "Invite Friends", "pt": "Convidar Amigos", "fr": "Inviter des amis" },
+    "kick-friends": { "en": "Kick them out", "pt": "Expulsar geral", "fr": "Les virer" },
 
     "next": { "en": "Next", "pt": "Próximo", "fr": "Suivant" },
     "back": { "en": "Back", "pt": "Voltar", "fr": "Retour" },

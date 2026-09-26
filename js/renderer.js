@@ -357,16 +357,19 @@ export function renderNav(lang) {
                     <a href="/tools" data-key="tools"></a>
                     <a href="/about" data-key="about"></a>
                 </div>
-                <div class="lang-toggle">
-                    <button onclick="changeLang('en')" data-lang="en">EN</button>
-                    <button onclick="changeLang('pt')" data-lang="pt">PT</button>
-                    <button onclick="changeLang('fr')" data-lang="fr">FR</button>
+                <div class="nav-right">
+                    <button class="invite-btn" id="invite-btn" type="button" aria-pressed="false"></button>
+                    <div class="lang-toggle">
+                        <button onclick="changeLang('en')" data-lang="en">EN</button>
+                        <button onclick="changeLang('pt')" data-lang="pt">PT</button>
+                        <button onclick="changeLang('fr')" data-lang="fr">FR</button>
+                    </div>
+                    <button class="hamburger" id="hamburger-btn" aria-label="Menu" aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
                 </div>
-                <button class="hamburger" id="hamburger-btn" aria-label="Menu" aria-expanded="false">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
             </div>
             <div class="mobile-menu" id="mobile-menu">
                 <div class="mobile-nav-links">

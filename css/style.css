@@ -131,6 +131,47 @@ button { font-family: inherit; }
     text-underline-offset: 4px;
 }
 
+/* --- RIGHT SIDE OF NAV (invite button + lang + hamburger) --- */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* --- INVITE FRIENDS BUTTON (see js/friends.js) --- */
+.invite-btn {
+    background: var(--text-color);
+    color: #ffffff;
+    border: 1px solid var(--text-color);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: var(--ls-meta);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.invite-btn.is-active {
+    background: #ffffff;
+    color: var(--text-color);
+}
+
+/* Never on the landing page. */
+body.home-active .invite-btn { display: none; }
+
+/* Fake-cursor overlay: above everything, but never catches clicks. */
+#friends-layer {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2000;
+    pointer-events: none;
+    display: none;
+}
+
 /* --- HAMBURGER BUTTON --- */
 .hamburger {
     display: none; /* Escondido no desktop */
@@ -261,6 +302,11 @@ button { font-family: inherit; }
     /* Mostrar hamburger */
     .hamburger {
         display: flex;
+    }
+
+    .invite-btn {
+        padding: 5px 10px;
+        font-size: 0.65rem;
     }
 
     /* Mobile menu: display:none por padrão, JS ativa */

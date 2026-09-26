@@ -3,6 +3,7 @@ import { handleRouting, navigate, parseRoute } from './router.js';
 import { renderNav } from './renderer.js';
 import { animateNavbarLogo, initProjectCardGlitch } from './effects.js';
 import { mountLandingSketch, unmountLandingSketch } from './landing-sketch.js';
+import { syncFriends } from './friends.js';
 
 // js/app.js
 
@@ -15,13 +16,17 @@ async function updateApp() {
 
     // A randomly-picked interactive sketch only runs on the landing page.
     // body.home-active drives the transparent-nav / light-overlay styling.
-    if (parseRoute().type === 'home') {
+    const isHome = parseRoute().type === 'home';
+    if (isHome) {
         document.body.classList.add('home-active');
         mountLandingSketch();
     } else {
         document.body.classList.remove('home-active');
         unmountLandingSketch();
     }
+
+    // "Invite Friends" fake-cursor swarm — never on the landing page.
+    syncFriends({ isHome, lang });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
