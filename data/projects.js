@@ -2,6 +2,150 @@
 // videos com url do cloudnary devem ter tag "q_auto" entre /upload e /id (ex: upload/v1778981865/ -> upload/q_auto/v1778981865/)
 export const works = {
 
+  "circuit-breaker": {
+    year: 2026,
+    categories: ["3d", "animation"],
+    thumbnail: "https://res.cloudinary.com/diizbqlsj/image/upload/v1796155703/Cover_umjtqv.png",
+    // GIF servido como MP4 pelo Cloudinary (trocar .gif por .mp4) para tocar no <video> do card
+    preview: "https://res.cloudinary.com/diizbqlsj/image/upload/q_auto:low/v1796154170/logo_ti4xc0.mp4",
+    title: {
+      pt: "Circuit Breaker",
+      en: "Circuit Breaker",
+      fr: "Circuit Breaker"
+    },
+    credits: {
+      agency: "NOO Works",
+      client: "NeoFeed Produções",
+      broadcast: "CNN Brasil, CNN Money",
+      "art-direction-design-animation": "NOO Works",
+      "art-direction-graphic-design": "Lucas Noel",
+      "2d-animation": "Fernando Villela",
+      "3D animation": "Judd Buchanan",
+      "3d-tracking": "Judd Buchanan",
+      "head-of-design": "André Moreira",
+      "head-of-animation": "Marcio Sal",
+      "operations-director": "Kathlyn Giaccomini",
+      "head-of-client-services": "Ana Luisa Rodrigues",
+      "project-management": "Fabio Neves",
+      link: "https://www.behance.net/gallery/258052829/Circuit-Breaker"
+    },
+    content: [
+      {
+        type: "vimeo",
+        id: "1244426815",
+        caption: {
+          pt: "Vinheta de abertura de Circuit Breaker",
+          en: "Circuit Breaker Opening Titles",
+          fr: "Générique d’ouverture de Circuit Breaker"
+        }
+      },
+      {
+        type: "text",
+        text: {
+          pt: "Circuit Breaker: A Revolução do Mercado Financeiro é a série documental de estreia da NeoFeed Produções. Em cinco episódios, ela percorre 25 anos de transformações no mercado financeiro brasileiro, com mais de 40 personagens que participaram dessas mudanças. A série estreou em 9 de novembro no CNN Brasil, com distribuição também na CNN Money e nos canais do NeoFeed.",
+          en: "Circuit Breaker: A Revolução do Mercado Financeiro is the debut documentary series from NeoFeed Produções. Across five episodes, it traces 25 years of transformation in Brazil’s financial market, featuring more than 40 key players who were part of those changes. The series premiered on November 9 on CNN Brasil, and is also available on CNN Money and NeoFeed’s channels.",
+          fr: "Circuit Breaker : A Revolução do Mercado Financeiro est la première série documentaire de NeoFeed Produções. En cinq épisodes, elle retrace 25 ans de transformations du marché financier brésilien, avec plus de 40 acteurs qui ont pris part à ces changements. La série a été lancée le 9 novembre sur CNN Brasil et est également diffusée sur CNN Money et sur les canaux de NeoFeed."
+        }
+      },
+      {
+        type: "text",
+        text: {
+          pt: "Como animador 3D na NOO Works, fui responsável pela animação 3D da vinheta de abertura e pelo 3D tracking das cenas filmadas em São Paulo. A abertura transforma um painel de cotações da bolsa em uma porta de entrada para o universo da série: a câmera atravessa os dados e acompanha pontos de luz que percorrem uma rede de trilhos, até que as estruturas revelam a silhueta de uma cidade. Vista de cima, a cidade se torna um grande circuito, que se acende e dá origem ao logo.",
+          en: "As a 3D animator at NOO Works, I handled the 3D animation for the opening titles and the 3D tracking of the footage shot in São Paulo. The opening turns a stock ticker board into a gateway to the world of the series: the camera passes through the data and follows points of light travelling along a network of tracks, until the structures reveal the silhouette of a city. Seen from above, the city becomes one large circuit that lights up and gives rise to the logo.",
+          fr: "En tant qu’animateur 3D chez NOO Works, j’ai réalisé l’animation 3D du générique d’ouverture et le tracking 3D des plans tournés à São Paulo. Le générique transforme un panneau de cotations boursières en porte d’entrée vers l’univers de la série : la caméra traverse les données et suit des points de lumière qui parcourent un réseau de rails, jusqu’à ce que les structures révèlent la silhouette d’une ville. Vue du dessus, la ville devient un grand circuit qui s’illumine et donne naissance au logo."
+        }
+      },
+      {
+        type: "image",
+        url: "https://res.cloudinary.com/diizbqlsj/image/upload/v1796154168/lines_lbvxvn.gif",
+        caption: {
+          pt: "Pontos de luz percorrendo a rede de trilhos",
+          en: "Points of light travelling along the network of tracks",
+          fr: "Des points de lumière parcourant le réseau de rails"
+        }
+      },
+      {
+        type: "image",
+        url: "https://res.cloudinary.com/diizbqlsj/image/upload/v1796154172/predios_3d_tyefv1.gif",
+        caption: {
+          pt: "Prédios de vidro atravessados por dados do mercado",
+          en: "Glass buildings streaming market data",
+          fr: "Des immeubles de verre traversés par les données du marché"
+        }
+      },
+      {
+        type: "image",
+        url: "https://res.cloudinary.com/diizbqlsj/image/upload/v1796154177/city_3d_arppwt.gif",
+        caption: {
+          pt: "Vista de cima, a cidade se revela um grande circuito",
+          en: "Seen from above, the city reveals itself as one large circuit",
+          fr: "Vue du dessus, la ville se révèle être un grand circuit"
+        }
+      },
+      {
+        type: "image",
+        url: "https://res.cloudinary.com/diizbqlsj/image/upload/v1796154170/logo_ti4xc0.gif",
+        caption: {
+          pt: "O circuito se acende e dá origem ao logo",
+          en: "The circuit lights up and gives rise to the logo",
+          fr: "Le circuit s’illumine et donne naissance au logo"
+        }
+      },
+      {
+        type: "text",
+        text: {
+          pt: "Os prédios foram construídos como volumes de vidro, com cotações em vermelho e verde correndo por dentro deles, sobre uma base de trilhos que funciona ao mesmo tempo como malha urbana e placa de circuito. O trabalho explorou escala, profundidade, materiais e luz para conectar a linguagem gráfica da série à construção desse espaço tridimensional.",
+          en: "The buildings were built as glass volumes with red and green stock quotes running through them, set on a base of tracks that reads as both an urban grid and a circuit board. The work explored scale, depth, materials and light to connect the series’ graphic language to the construction of this three-dimensional space.",
+          fr: "Les immeubles ont été construits comme des volumes de verre parcourus par des cotations rouges et vertes, posés sur une base de rails qui se lit à la fois comme un tissu urbain et comme un circuit imprimé. Le travail a exploré l’échelle, la profondeur, les matériaux et la lumière pour relier le langage graphique de la série à la construction de cet espace en trois dimensions."
+        }
+      },
+      {
+        type: "image",
+        url: "https://res.cloudinary.com/diizbqlsj/image/upload/v1796154174/making_of_1_kdgt1z.gif",
+        caption: {
+          pt: "Making-of: do wireframe ao render final",
+          en: "Making of: from wireframe to final render",
+          fr: "Making of : du wireframe au rendu final"
+        }
+      },
+      {
+        type: "image",
+        url: "https://res.cloudinary.com/diizbqlsj/image/upload/v1796155170/making_of_2_optimized_jztnxx.gif",
+        caption: {
+          pt: "Making-of: a cidade-circuito",
+          en: "Making of: the circuit city",
+          fr: "Making of : la ville-circuit"
+        }
+      },
+      {
+        type: "text",
+        text: {
+          pt: "Ao longo dos episódios, o sistema visual também entra nas imagens captadas. Fiz o 3D tracking de tomadas aéreas de São Paulo para integrar os grafismos às cenas: valores fixados às fachadas espelhadas dos prédios e uma linha do tempo que atravessa a avenida, aproximando informação e contexto.",
+          en: "Throughout the episodes, the visual system also moves into the live-action footage. I 3D-tracked aerial shots of São Paulo to integrate the graphics into the scenes: figures locked onto the buildings’ mirrored façades and a timeline running across the avenue, bringing information and context closer together.",
+          fr: "Au fil des épisodes, le système visuel s’intègre aussi aux images tournées. J’ai réalisé le tracking 3D de plans aériens de São Paulo pour intégrer les graphismes aux scènes : des chiffres ancrés sur les façades miroir des immeubles et une frise chronologique qui traverse l’avenue, rapprochant information et contexte."
+        }
+      },
+      {
+        type: "image",
+        url: "https://res.cloudinary.com/diizbqlsj/image/upload/v1796155178/predios_tracking_optimized_vzp1ky.gif",
+        caption: {
+          pt: "3D tracking nas fachadas de prédios em São Paulo",
+          en: "3D tracking on building façades in São Paulo",
+          fr: "Tracking 3D sur des façades d’immeubles à São Paulo"
+        }
+      },
+      {
+        type: "image",
+        url: "https://res.cloudinary.com/diizbqlsj/image/upload/v1796155164/rua_tracking_optimized_ucvarp.gif",
+        caption: {
+          pt: "3D tracking de uma linha do tempo sobre a avenida",
+          en: "3D-tracked timeline over the avenue",
+          fr: "Frise chronologique en tracking 3D au-dessus de l’avenue"
+        }
+      }
+    ]
+  },
+
     "paulistao-casas-bahia-2026": {
     year: 2026,
     categories: ["3d", "animation"],

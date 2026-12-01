@@ -574,6 +574,34 @@ body.home-active .invite-btn { display: none; }
     height: auto;
 }
 
+/* Vimeo embed: 16:9 box, capped like .video-block video (70vh tall on desktop) */
+.vimeo-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.vimeo-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
+
+.vimeo-wrapper iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+@media (min-width: 768px) {
+    .vimeo-wrapper {
+        width: min(100%, calc(70vh * 16 / 9));
+    }
+}
+
 .mute-toggle {
     position: absolute;
     right: 16px;
